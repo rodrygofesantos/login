@@ -1,0 +1,14 @@
+<?php
+require_once __DIR__ . '/../app/config.php'; session_start();
+if(!isset($_SESSION['user'])){ header('Location:index.php?err=Faça login para continuar.'); exit; }
+$rows=$pdo->query('SELECT id,nome,telefone,usuario,criado_em FROM usuarios ORDER BY id DESC')->fetchAll();
+?><!doctype html><html lang="pt-br"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usuários cadastrados</title><link rel="stylesheet" href="../assets/css/style.css"></head><body>
+<div class="container"><div class="card"><header><img src="../assets/logo.png" alt="logo"/><div class="brand">unipac.br</div></header>
+<h1>Usuários cadastrados</h1><div class="helper">Logado como <strong><?= htmlspecialchars($_SESSION['user']['usuario']) ?></strong> — <a href="logout.php">Sair</a></div>
+<a href="index.php" class="button" style="display:inline-block;text-align:center;margin:8px 0 12px;">Voltar</a>
+<?php if(!$rows): ?><div class="alert">Nenhum usuário cadastrado ainda.</div><?php else: ?>
+<table class="table"><thead><tr><th>ID</th><th>Nome</th><th>Telefone</th><th>Usuário</th><th>Criado em</th></tr></thead><tbody>
+<?php foreach($rows as $r): ?><tr><td><?= htmlspecialchars($r['id']) ?></td><td><?= htmlspecialchars($r['nome']) ?></td><td><?= htmlspecialchars($r['telefone']) ?></td><td><?= htmlspecialchars($r['usuario']) ?></td><td><?= htmlspecialchars($r['criado_em']) ?></td></tr><?php endforeach; ?>
+</tbody></table><?php endif; ?></div></div></body></html>
